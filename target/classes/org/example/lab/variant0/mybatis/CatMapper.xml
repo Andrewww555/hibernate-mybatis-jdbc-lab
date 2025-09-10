@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.example.lab.variant0.mybatis.CatMapper">
+
+    <!-- Результат маппинг для Cat -->
+    <resultMap id="CatResultMap" type="org.example.lab.variant0.Cat">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="birthDate" column="birth_date"/>
+        <result property="breed" column="breed"/>
+        <result property="color" column="color"/>
+        <result property="ownerId" column="owner_id"/>
+    </resultMap>
+
+    <!-- Вставка Cat -->
+    <insert id="insert" parameterType="org.example.lab.variant0.Cat">
+        INSERT INTO cat (id, name, birth_date, breed, color, owner_id)
+        VALUES (#{id}, #{name}, #{birthDate}, #{breed}, #{color}, #{ownerId})
+    </insert>
+
+    <!-- Удаление по ID -->
+    <delete id="deleteById" parameterType="long">
+        DELETE FROM cat WHERE id = #{id}
+    </delete>
+
+    <!-- Удаление всех записей -->
+    <delete id="deleteAll">
+        DELETE FROM cat
+    </delete>
+
+    <!-- Обновление Cat -->
+    <update id="update" parameterType="org.example.lab.variant0.Cat">
+        UPDATE cat
+        SET name = #{name}, birth_date = #{birthDate}, breed = #{breed}, 
+            color = #{color}, owner_id = #{ownerId}
+        WHERE id = #{id}
+    </update>
+
+    <!-- Получение по ID -->
+    <select id="getById" parameterType="long" resultMap="CatResultMap">
+        SELECT id, name, birth_date, breed, color, owner_id
+        FROM cat
+        WHERE id = #{id}
+    </select>
+
+    <!-- Получение всех записей -->
+    <select id="getAll" resultMap="CatResultMap">
+        SELECT id, name, birth_date, breed, color, owner_id
+        FROM cat
+    </select>
+
+    <!-- Получение всех котиков по ID владельца (только первые 5) -->
+    <select id="getAllByOwnerId" parameterType="long" resultMap="CatResultMap">
+        SELECT id, name, birth_date, breed, color, owner_id
+        FROM cat
+        WHERE owner_id = #{ownerId}
+        LIMIT 5
+    </select>
+
+</mapper>
